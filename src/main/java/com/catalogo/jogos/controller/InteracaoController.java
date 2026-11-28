@@ -1,0 +1,80 @@
+package com.catalogo.jogos.controller;
+
+import com.catalogo.jogos.dto.InteracaoRequest;
+import com.catalogo.jogos.dto.InteracaoResponse;
+import com.catalogo.jogos.service.InteracaoService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/interacoes")
+@RequiredArgsConstructor
+public class InteracaoController {
+
+    private final InteracaoService service;
+
+    @GetMapping
+    public ResponseEntity<Page<InteracaoResponse>> getAll(
+            @RequestParam(required = false) Long usuarioId,
+            @RequestParam(required = false) Long jogoId,
+            @PageableDefault(size = 10, sort = "id")
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+                service.getAll(usuarioId, jogoId, pageable)
+        );
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<InteracaoResponse> getOne(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(service.getOne(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<InteracaoResponse> create(
+            @Valid @RequestBody InteracaoRequest request,
+            Authentication authentication) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(service.create(
+                        request,
+                        authentication.getName()
+                ));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<InteracaoResponse> update(
+            @PathVariable Long id,
+            @Valid @RequestBody InteracaoRequest request,
+            Authentication authentication) {
+
+        return ResponseEntity.ok(
+                service.update(
+                        id,
+                        request,
+                        authentication.getName()
+                )
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        service.delete(id, authentication.getName());
+
+        return ResponseEntity.noContent().build();
+    }
+}
