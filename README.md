@@ -60,4 +60,54 @@ Arquitetura: API REST
 
 As tecnologias poderão ser ajustadas conforme os requisitos da disciplina.
 
+
+## Carta-desafio — Rate Limiting
+
+### Objetivo
+
+Implementar um mecanismo de limitação de requisições por usuário autenticado, evitando o uso excessivo do endpoint de cadastro de interações.
+
+### Implementação
+
+O Rate Limiting foi desenvolvido utilizando um serviço de controle de requisições e um filtro integrado ao Spring Security.
+
+- RateLimitService: controla a quantidade de requisições por usuário.
+- RateLimitFilter: intercepta as requisições POST /interacoes.
+- SecurityConfig: integra o filtro ao fluxo de autenticação.
+
+### Configuração
+
+Os parâmetros podem ser alterados no arquivo application.properties:
+
+```properties
+rate-limit.max-requests=3
+rate-limit.window-seconds=60
+```
+
+Cada usuário autenticado pode realizar até três requisições dentro de uma janela de 60 segundos.
+
+Ao ultrapassar o limite, a API retorna HTTP 429 (Too Many Requests), acompanhado do cabeçalho Retry-After, que informa o tempo restante de espera em segundos.
+
+### Resultados dos testes
+
+| Cenário | Resultado |
+|---|---|
+| Primeiras três requisições válidas | 201 Created |
+| Quarta requisição dentro do intervalo | 429 Too Many Requests |
+| Cabeçalho Retry-After | Presente |
+| Nova requisição após o intervalo | 201 Created |
+| Requisição de outro usuário não bloqueado | 201 Created |
+| GET /jogos sem autenticação | 200 OK |
+| GET /jogos/1 sem autenticação | 200 OK |
+
+### Evidências
+
+Os registros dos testes realizados no Postman estão organizados na pasta `evidencias/rate-limiting`.
+
+### Considerações técnicas
+
+O controle é realizado individualmente pelo e-mail do usuário autenticado e armazenado em memória. As requisições GET não são afetadas pela limitação.
+
+Por utilizar armazenamento em memória, os contadores são reiniciados quando a aplicação é reiniciada. A solução foi desenvolvida para execução em uma única instância da API.
+
 :)
