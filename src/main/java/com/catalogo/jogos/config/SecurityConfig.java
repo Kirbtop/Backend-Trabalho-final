@@ -32,7 +32,22 @@ public class SecurityConfig {
                         )
                 )
 
+                // Necessario para o console do H2 abrir no navegador (usa frames)
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin())
+                )
+
                 .authorizeHttpRequests(auth -> auth
+
+                        // Pagina inicial (cadastro e login pelo navegador)
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/",
+                                "/index.html"
+                        ).permitAll()
+
+                        // Console do H2 (tem login proprio)
+                        .requestMatchers("/h2-console/**").permitAll()
 
                         .requestMatchers(
                                 HttpMethod.POST,
