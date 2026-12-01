@@ -50,6 +50,7 @@ async function cadastrar() {
 async function entrar() {
   const email = document.getElementById('lEmail').value;
   const senha = document.getElementById('lSenha').value;
+  // btoa quebra com acentos, entao codifica em UTF-8 antes
   const cred = btoa(String.fromCharCode(...new TextEncoder().encode(email + ':' + senha)));
   const r = await fetch('/login', {headers: {'Authorization': 'Basic ' + cred}});
   const txt = await r.text();

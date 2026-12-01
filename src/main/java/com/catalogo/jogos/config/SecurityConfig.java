@@ -49,6 +49,13 @@ public class SecurityConfig {
                         // Console do H2 (tem login proprio)
                         .requestMatchers("/h2-console/**").permitAll()
 
+                        // Documentacao Swagger / OpenAPI
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**"
+                        ).permitAll()
+
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/usuarios"
