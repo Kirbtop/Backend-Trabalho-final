@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8080/jogos/4
+method: DELETE
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 14000

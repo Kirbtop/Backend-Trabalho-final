@@ -7,12 +7,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class JogoMapper {
 
-    public JogoResponse toResponse(Jogo jogo) {
+    public JogoResponse toResponse(
+            Jogo jogo,
+            Double mediaNota,
+            Long totalAvaliacoes) {
+
         return new JogoResponse(
                 jogo.getId(),
                 jogo.getTitulo(),
                 jogo.getGenero(),
-                jogo.getDescricao()
+                jogo.getDescricao(),
+                mediaNota,
+                totalAvaliacoes
         );
     }
 }

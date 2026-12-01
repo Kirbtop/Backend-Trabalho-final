@@ -4,6 +4,7 @@ import com.catalogo.jogos.dto.InteracaoRequest;
 import com.catalogo.jogos.dto.InteracaoResponse;
 import com.catalogo.jogos.service.InteracaoService;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -34,6 +35,7 @@ public class InteracaoController {
         );
     }
 
+    @Operation(summary = "Buscar interação pelo ID")
     @GetMapping("/{id}")
     public ResponseEntity<InteracaoResponse> getOne(
             @PathVariable Long id) {
@@ -41,6 +43,7 @@ public class InteracaoController {
         return ResponseEntity.ok(service.getOne(id));
     }
 
+    @Operation(summary = "Cadastrar interação")
     @PostMapping
     public ResponseEntity<InteracaoResponse> create(
             @Valid @RequestBody InteracaoRequest request,
@@ -53,6 +56,7 @@ public class InteracaoController {
                 ));
     }
 
+    @Operation(summary = "Atualizar interação")
     @PutMapping("/{id}")
     public ResponseEntity<InteracaoResponse> update(
             @PathVariable Long id,
@@ -68,6 +72,7 @@ public class InteracaoController {
         );
     }
 
+    @Operation(summary = "Excluir interação")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
             @PathVariable Long id,

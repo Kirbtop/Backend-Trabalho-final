@@ -1,5 +1,6 @@
 package com.catalogo.jogos.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +12,7 @@ import java.util.Map;
 public class AuthController {
 
     // Rota protegida (HTTP Basic): se chegou aqui, o login deu certo
+    @Operation(summary = "Confirmar login do usuário")
     @GetMapping("/login")
     public ResponseEntity<Map<String, String>> login(
             Authentication authentication) {

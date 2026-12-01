@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8080/usuarios/1
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 8000

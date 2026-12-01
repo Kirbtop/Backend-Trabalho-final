@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8080/usuarios/2
+method: DELETE
+auth:
+  type: basic
+  credentials:
+    username: temporario@catalogo.com
+    password: "{{senhaTemporaria}}"
+order: 15000

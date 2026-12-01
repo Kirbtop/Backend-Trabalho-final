@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8080/jogos/9999
+method: GET
+order: 21000

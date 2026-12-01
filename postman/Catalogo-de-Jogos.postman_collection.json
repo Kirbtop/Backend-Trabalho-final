@@ -772,6 +772,86 @@
           }
         }
       ]
+    },
+    {
+      "name": "Calcular media de interações de um jogo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/jogos/1/media",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "jogos",
+            "1",
+            "media"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ranking de jogos mais bem avaliados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/jogos/ranking?limite=5&minAvaliacoes=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "jogos",
+            "ranking"
+          ],
+          "query": [
+            {
+              "key": "limite",
+              "value": "5"
+            },
+            {
+              "key": "minAvaliacoes",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar jogos por nota média",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/jogos?notaMin=7&notaMax=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "jogos"
+          ],
+          "query": [
+            {
+              "key": "notaMin",
+              "value": "7"
+            },
+            {
+              "key": "notaMax",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [

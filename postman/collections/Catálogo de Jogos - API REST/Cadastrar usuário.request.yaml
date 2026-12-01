@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8080/usuarios
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "nome": "Usuario Temporario",
+        "email": "temporario@catalogo.com",
+        "senha": "{{senhaTemporaria}}"
+    }
+order: 3000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://localhost:8080/jogos/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"titulo\": \"Minecraft\",\r
+
+    \    \"genero\": \"Sandbox\",\r
+
+    \    \"descricao\": \"Jogo de mundo aberto com modos criativo e sobrevivencia.\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 10000

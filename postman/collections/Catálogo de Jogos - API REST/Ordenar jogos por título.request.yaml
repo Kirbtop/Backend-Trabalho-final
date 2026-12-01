@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8080/jogos?sort=titulo,asc
+method: GET
+queryParams:
+  sort: titulo,asc
+order: 19000

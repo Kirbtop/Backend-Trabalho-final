@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8080/usuarios/1
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+        "nome": "Usuario Atualizado",
+        "email": "teste@catalogo.com",
+        "senha": "{{senha}}"
+    }
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 11000

@@ -4,6 +4,7 @@ import com.catalogo.jogos.dto.UsuarioRequest;
 import com.catalogo.jogos.dto.UsuarioResponse;
 import com.catalogo.jogos.service.UsuarioService;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -23,7 +24,7 @@ public class UsuarioController {
 
     private final UsuarioService service;
 
-    // Listar usuários
+    @Operation(summary = "Listar usuários")
     @GetMapping
     public ResponseEntity<Page<UsuarioResponse>> getAll(
             @PageableDefault(size = 10, sort = "id")
@@ -32,7 +33,7 @@ public class UsuarioController {
         return ResponseEntity.ok(service.getAll(pageable));
     }
 
-    // Buscar usuário pelo ID
+    @Operation(summary = "Buscar usuário pelo ID")
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioResponse> getOne(
             @PathVariable Long id) {
@@ -40,7 +41,7 @@ public class UsuarioController {
         return ResponseEntity.ok(service.getOne(id));
     }
 
-    // Cadastrar usuário
+    @Operation(summary = "Cadastrar usuário")
     @PostMapping
     public ResponseEntity<UsuarioResponse> create(
             @Valid @RequestBody UsuarioRequest request) {
@@ -49,7 +50,7 @@ public class UsuarioController {
                 .body(service.create(request));
     }
 
-    // Atualizar usuário
+    @Operation(summary = "Atualizar usuário")
     @PutMapping("/{id}")
     public ResponseEntity<UsuarioResponse> update(
             @PathVariable Long id,
@@ -61,7 +62,7 @@ public class UsuarioController {
         return ResponseEntity.ok(service.update(id, request));
     }
 
-    // Excluir usuário
+    @Operation(summary = "Excluir usuário")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
             @PathVariable Long id,
@@ -74,7 +75,7 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
-    // Verificar se o usuário é proprietário da conta
+    @Operation(summary = "Verificar se o usuário é proprietário da conta")
     private void verificarProprietario(
             Long id,
             Authentication authentication) {

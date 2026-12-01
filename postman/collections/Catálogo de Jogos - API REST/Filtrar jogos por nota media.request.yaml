@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/jogos?notaMin=7&notaMax=10
+method: GET
+queryParams:
+  notaMin: 7
+  notaMax: 10
+order: 27000
