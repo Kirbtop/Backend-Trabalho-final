@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -28,6 +29,7 @@ public class InteracaoController {
     public ResponseEntity<Page<InteracaoResponse>> getAll(
             @RequestParam(required = false) Long usuarioId,
             @RequestParam(required = false) Long jogoId,
+            @ParameterObject
             @PageableDefault(size = 10, sort = "id")
             Pageable pageable) {
 

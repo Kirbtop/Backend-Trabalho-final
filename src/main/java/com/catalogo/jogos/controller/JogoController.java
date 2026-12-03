@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -33,6 +34,7 @@ public class JogoController {
             @RequestParam(required = false) String titulo,
             @RequestParam(required = false) Double notaMin,
             @RequestParam(required = false) Double notaMax,
+            @ParameterObject
             @PageableDefault(size = 10, sort = "titulo")
             Pageable pageable) {
 

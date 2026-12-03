@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -27,6 +28,7 @@ public class UsuarioController {
     @Operation(summary = "Listar usuários")
     @GetMapping
     public ResponseEntity<Page<UsuarioResponse>> getAll(
+            @ParameterObject
             @PageableDefault(size = 10, sort = "id")
             Pageable pageable) {
 
