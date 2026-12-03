@@ -1,0 +1,14 @@
+$kind: http-request
+description: "A interação deve pertencer ao usuário principal. Esperado: 403."
+url: http://localhost:8080/interacoes/1
+method: DELETE
+auth:
+  type: basic
+  credentials:
+    username: temporario@catalogo.com
+    password: "{{senhaTemporaria}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 403", function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 24000

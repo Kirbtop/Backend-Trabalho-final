@@ -60,6 +60,20 @@ Arquitetura: API REST
 
 As tecnologias poderão ser ajustadas conforme os requisitos da disciplina.
 
+## 8. Como iniciar o projeto
+
+Aplicativos necessários: Postman e InteliJ IDEA
+
+- Clone o projeto e abra ele no IntelliJ com o Java 21 e executar a classe JogosApplication.java
+
+- Abra o Postman, clique na seta no canto superior esquerdo, vá em files -> import e importe o arquivo .JSON que está na pasta "Postman" do projeto
+
+- Após abrir o projeto no IntelliJ, abra "http://localhost:8080" no seu navegador para acessar a API
+
+- Para abrir o Swagger, basta acessar este link "http://localhost:8080/swagger-ui/index.html#/"
+
+O conteúdo presente no "http://localhost:8080" é um cadastro de usuário e teste de login, foi feito no inicio para adicionar usuário, não há necessidade dele no momento mas foi mantido no projeto.
+
 
 ## Carta-desafio — Rate Limiting
 

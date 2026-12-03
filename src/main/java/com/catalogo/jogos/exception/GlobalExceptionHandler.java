@@ -45,6 +45,20 @@ public class GlobalExceptionHandler {
         );
     }
 
+    // Erro 400 - Parâmetros inválidos
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ErrorResponse> handleBadRequest(
+            BadRequestException ex,
+            HttpServletRequest request) {
+
+        return criarResposta(
+                HttpStatus.BAD_REQUEST,
+                ex.getMessage(),
+                request,
+                Map.of()
+        );
+    }
+
     // Erro 409 - Conflito
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErrorResponse> handleConflict(

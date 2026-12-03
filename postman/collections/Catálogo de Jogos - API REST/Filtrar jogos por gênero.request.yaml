@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8080/jogos?genero=FPS
+method: GET
+queryParams:
+  genero: FPS
+order: 17000

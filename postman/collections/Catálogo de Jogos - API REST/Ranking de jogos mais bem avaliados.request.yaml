@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/jogos/ranking?limite=5&minAvaliacoes=1
+method: GET
+queryParams:
+  limite: 5
+  minAvaliacoes: 1
+order: 26000

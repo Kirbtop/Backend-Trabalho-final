@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://localhost:8080/interacoes/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"jogoId\": 1,\r
+
+    \    \"nota\": 10,\r
+
+    \    \"comentario\": \"Melhor jogo de sobrevivencia!\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 12000

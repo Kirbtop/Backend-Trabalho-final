@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8080/usuarios
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "nome": "Outro Usuario",
+        "email": "teste@catalogo.com",
+        "senha": "{{senha}}"
+    }
+order: 22000

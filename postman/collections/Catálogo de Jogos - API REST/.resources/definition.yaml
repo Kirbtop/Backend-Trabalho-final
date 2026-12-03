@@ -1,0 +1,5 @@
+$kind: collection
+description: Coleção de requisições da API REST Catálogo de Jogos. Execute a API localmente na porta 8080. Preencha as variáveis senha e senhaTemporaria localmente (senhas de teste válidas). Cadastre os dois usuários antes dos testes autenticados. Ajuste os IDs conforme os registros criados; execute as requisições individualmente, não em sequência automática. Para testar 403, use o usuário temporário em uma interação pertencente ao usuário principal.
+variables:
+  senha: ""
+  senhaTemporaria: ""

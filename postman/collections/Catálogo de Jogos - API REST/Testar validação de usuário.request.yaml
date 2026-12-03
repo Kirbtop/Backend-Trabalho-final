@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8080/usuarios
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"nome\": \"\",\r
+
+    \    \"email\": \"email-invalido\",\r
+
+    \    \"senha\": \"\"\r
+
+    }"
+order: 20000

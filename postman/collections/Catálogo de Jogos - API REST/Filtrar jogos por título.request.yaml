@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8080/jogos?titulo=Minecraft
+method: GET
+queryParams:
+  titulo: Minecraft
+order: 18000

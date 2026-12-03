@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://localhost:8080/interacoes
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"jogoId\": 4,\r
+
+    \    \"nota\": 8,\r
+
+    \    \"comentario\": \"Interacao temporaria para teste de exclusao.\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 6000

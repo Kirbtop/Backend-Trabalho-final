@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://localhost:8080/jogos
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"titulo\": \"Terraria\",\r
+
+    \    \"genero\": \"Sandbox\",\r
+
+    \    \"descricao\": \"Jogo de aventura e exploracao.\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: teste@catalogo.com
+    password: "{{senha}}"
+order: 5000

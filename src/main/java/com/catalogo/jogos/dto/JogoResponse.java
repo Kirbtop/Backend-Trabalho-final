@@ -4,5 +4,7 @@ public record JogoResponse(
         Long id,
         String titulo,
         String genero,
-        String descricao
+        String descricao,
+        Double mediaNota,
+        Long totalAvaliacoes
 ) {}
