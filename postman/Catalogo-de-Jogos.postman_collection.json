@@ -1,8 +1,11 @@
 {
   "info": {
-    "name": "Catálogo de Jogos - API REST",
+    "_postman_id": "8c96f143-c965-4ca8-b631-59eb173e1c3e",
+    "name": "Catálogo de Jogos - API REST Copy",
     "description": "Coleção de requisições da API REST Catálogo de Jogos. Execute a API localmente na porta 8080. Preencha as variáveis senha e senhaTemporaria localmente (senhas de teste válidas). Cadastre os dois usuários antes dos testes autenticados. Ajuste os IDs conforme os registros criados; execute as requisições individualmente, não em sequência automática. Para testar 403, use o usuário temporário em uma interação pertencente ao usuário principal.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60453657",
+    "_collection_link": "https://go.postman.co/collection/60453657-8c96f143-c965-4ca8-b631-59eb173e1c3e?source=collection_link"
   },
   "item": [
     {
@@ -127,6 +130,216 @@
       "response": []
     },
     {
+      "name": "Listar interações",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "temporario@catalogo.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{senhaTemporaria}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/interacoes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "interacoes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar interações com paginação",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "temporario@catalogo.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{senhaTemporaria}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/interacoes?page=0&size=2&sort=id,asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "interacoes"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            },
+            {
+              "key": "sort",
+              "value": "id,asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar interações por usuário",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "temporario@catalogo.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{senhaTemporaria}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/interacoes?usuarioId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "interacoes"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar interações por jogo",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "temporario@catalogo.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{senhaTemporaria}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/interacoes?jogoId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "interacoes"
+          ],
+          "query": [
+            {
+              "key": "jogoId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar usuários com paginação",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "temporario@catalogo.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{senhaTemporaria}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/usuarios?page=0&size=2&sort=id,asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "usuarios"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            },
+            {
+              "key": "sort",
+              "value": "id,asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Cadastrar jogo",
       "request": {
         "auth": {
@@ -148,7 +361,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"titulo\": \"Terraria\",\r\n    \"genero\": \"Sandbox\",\r\n    \"descricao\": \"Jogo de aventura e exploracao.\"\r\n}",
+          "raw": "{\r\n    \"titulo\": \"Hollow Knight\",\r\n    \"genero\": \"Metroidvania\",\r\n    \"descricao\": \"Jogo de aventura e exploracao subterranea.\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -191,7 +404,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"jogoId\": 4,\r\n    \"nota\": 8,\r\n    \"comentario\": \"Interacao temporaria para teste de exclusao.\"\r\n}",
+          "raw": "{\r\n    \"jogoId\": 7,\r\n    \"nota\": 10,\r\n    \"comentario\": \"Teste de independencia entre usuarios\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -707,6 +920,9 @@
     {
       "name": "Testar acesso não autenticado",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -719,15 +935,23 @@
           "path": [
             "usuarios"
           ]
-        },
-        "auth": {
-          "type": "noauth"
         }
       },
       "response": []
     },
     {
       "name": "Testar acesso sem permissão",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "basic",
@@ -760,26 +984,15 @@
         },
         "description": "A interação deve pertencer ao usuário principal. Esperado: 403."
       },
-      "response": [],
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 403\", function () { pm.response.to.have.status(403); });"
-            ]
-          }
-        }
-      ]
+      "response": []
     },
     {
-      "name": "Calcular media de interações de um jogo",
+      "name": "Calcular média das avaliações de um jogo",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/jogos/1/media",
+          "raw": "http://localhost:8080/jogos/3/media",
           "protocol": "http",
           "host": [
             "localhost"
@@ -787,7 +1000,7 @@
           "port": "8080",
           "path": [
             "jogos",
-            "1",
+            "3",
             "media"
           ]
         }
@@ -800,7 +1013,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/jogos/ranking?limite=5&minAvaliacoes=1",
+          "raw": "http://localhost:8080/jogos/ranking?limite=3&minAvaliacoes=1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -813,7 +1026,7 @@
           "query": [
             {
               "key": "limite",
-              "value": "5"
+              "value": "3"
             },
             {
               "key": "minAvaliacoes",
@@ -830,7 +1043,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/jogos?notaMin=7&notaMax=10",
+          "raw": "http://localhost:8080/jogos?notaMediaMinima=8",
           "protocol": "http",
           "host": [
             "localhost"
@@ -841,12 +1054,8 @@
           ],
           "query": [
             {
-              "key": "notaMin",
-              "value": "7"
-            },
-            {
-              "key": "notaMax",
-              "value": "10"
+              "key": "notaMediaMinima",
+              "value": "8"
             }
           ]
         }
@@ -857,13 +1066,11 @@
   "variable": [
     {
       "key": "senha",
-      "value": "",
-      "type": "string"
+      "value": ""
     },
     {
       "key": "senhaTemporaria",
-      "value": "",
-      "type": "string"
+      "value": ""
     }
   ]
 }
