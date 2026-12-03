@@ -7,6 +7,7 @@ import com.catalogo.jogos.exception.ConflictException;
 import com.catalogo.jogos.exception.ResourceNotFoundException;
 import com.catalogo.jogos.mapper.UsuarioMapper;
 import com.catalogo.jogos.repository.UsuarioRepository;
+import com.catalogo.jogos.util.OrdenacaoValidator;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -16,11 +17,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class UsuarioService {
+
+    // Campos permitidos para ordenação (parâmetro sort)
+    private static final Set<String> CAMPOS_ORDENACAO =
+            Set.of("id", "nome", "email");
 
     private final UsuarioRepository repository;
     private final UsuarioMapper mapper;
@@ -29,6 +35,10 @@ public class UsuarioService {
     // Listar usuários com paginação
     @Transactional(readOnly = true)
     public Page<UsuarioResponse> getAll(Pageable pageable) {
+
+        pageable = OrdenacaoValidator.sanitizar(
+                pageable, CAMPOS_ORDENACAO, "id");
+
         return repository.findAll(pageable)
                 .map(mapper::toResponse);
     }

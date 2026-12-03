@@ -18,6 +18,9 @@ public interface InteracaoRepository extends JpaRepository<Interacao, Long> {
     Page<Interacao> findByJogoId(
             Long jogoId, Pageable pageable);
 
+    Page<Interacao> findByUsuarioIdAndJogoId(
+            Long usuarioId, Long jogoId, Pageable pageable);
+
     // Média e quantidade de avaliações de um conjunto de jogos (1 consulta)
     @Query("""
             select i.jogo.id as jogoId,

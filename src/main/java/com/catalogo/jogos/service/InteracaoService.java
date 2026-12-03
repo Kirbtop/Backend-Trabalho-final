@@ -10,6 +10,7 @@ import com.catalogo.jogos.mapper.InteracaoMapper;
 import com.catalogo.jogos.repository.InteracaoRepository;
 import com.catalogo.jogos.repository.JogoRepository;
 import com.catalogo.jogos.repository.UsuarioRepository;
+import com.catalogo.jogos.util.OrdenacaoValidator;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -18,10 +19,16 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Set;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class InteracaoService {
+
+    // Campos permitidos para ordenação (parâmetro sort)
+    private static final Set<String> CAMPOS_ORDENACAO =
+            Set.of("id", "nota", "comentario", "dataCriacao");
 
     private final InteracaoRepository repository;
     private final UsuarioRepository usuarioRepository;
@@ -34,6 +41,15 @@ public class InteracaoService {
             Long usuarioId,
             Long jogoId,
             Pageable pageable) {
+
+        pageable = OrdenacaoValidator.sanitizar(
+                pageable, CAMPOS_ORDENACAO, "id");
+
+        if (usuarioId != null && jogoId != null) {
+            return repository
+                    .findByUsuarioIdAndJogoId(usuarioId, jogoId, pageable)
+                    .map(mapper::toResponse);
+        }
 
         if (usuarioId != null) {
             return repository

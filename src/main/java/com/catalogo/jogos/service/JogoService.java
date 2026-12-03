@@ -13,6 +13,7 @@ import com.catalogo.jogos.repository.InteracaoRepository;
 import com.catalogo.jogos.repository.InteracaoRepository.EstatisticaJogo;
 import com.catalogo.jogos.repository.InteracaoRepository.ItemRanking;
 import com.catalogo.jogos.repository.JogoRepository;
+import com.catalogo.jogos.util.OrdenacaoValidator;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -32,6 +33,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.IntStream;
 
 @Service
@@ -40,6 +42,10 @@ import java.util.stream.IntStream;
 public class JogoService {
 
     private static final int LIMITE_MAXIMO_RANKING = 50;
+
+    // Campos permitidos para ordenação (parâmetro sort)
+    private static final Set<String> CAMPOS_ORDENACAO =
+            Set.of("id", "titulo", "genero", "descricao");
 
     private final JogoRepository repository;
     private final InteracaoRepository interacaoRepository;
@@ -53,6 +59,9 @@ public class JogoService {
             Double notaMin,
             Double notaMax,
             Pageable pageable) {
+
+        pageable = OrdenacaoValidator.sanitizar(
+                pageable, CAMPOS_ORDENACAO, "titulo");
 
         validarFiltroNota(notaMin, "notaMin");
         validarFiltroNota(notaMax, "notaMax");

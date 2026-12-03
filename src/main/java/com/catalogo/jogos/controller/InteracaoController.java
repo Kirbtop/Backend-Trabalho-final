@@ -23,6 +23,7 @@ public class InteracaoController {
 
     private final InteracaoService service;
 
+    @Operation(summary = "Buscar interações com filtros (usuário e jogo)")
     @GetMapping
     public ResponseEntity<Page<InteracaoResponse>> getAll(
             @RequestParam(required = false) Long usuarioId,
